@@ -1,12 +1,106 @@
 version: 2
+
 sources:
   - name: clickhouse_raw
-    database: staging
-    schema: staging
+    description: "Слой сырых данных из системы Northwind, загружаемый через FastAPI"
     tables:
-      - name: stg_orders
-      - name: stg_customers
-      - name: stg_order_details
-      - name: stg_products
-      - name: stg_categories
       - name: stg_employees
+        description: "Первичные данные о сотрудниках компании"
+        columns:
+          - name: id
+            data_type: Int64
+            description: "Уникальный ID сотрудника"
+          - name: name
+            data_type: String
+            description: "ФИО сотрудника"
+          - name: department
+            data_type: String
+            description: "Название отдела"
+          - name: status
+            data_type: String
+            description: "Рабочий статус (Active/Inactive)"
+
+      - name: stg_orders
+        description: "Реестр заказов"
+        columns:
+          - name: order_id
+            data_type: Int64
+            description: "Уникальный номер заказа"
+          - name: customer_id
+            data_type: Int64
+            description: "ID клиента, совершившего заказ"
+          - name: amount
+            data_type: Float64
+            description: "Общая сумма заказа"
+          - name: created_at
+            data_type: DateTime
+            description: "Дата и время создания заказа"
+
+      - name: stg_customers
+        description: "Справочник клиентов компании"
+        columns:
+          - name: customer_id
+            data_type: Int64
+            description: "ID клиента"
+          - name: contact_name
+            data_type: String
+            description: "Контактное лицо"
+          - name: company_name
+            data_type: String
+            description: "Название организации"
+
+      - name: stg_order_details
+        description: "Позиции внутри заказов"
+        columns:
+          - name: order_id
+            data_type: Int64
+            description: "Ссылка на ID заказа"
+          - name: product_id
+            data_type: Int64
+            description: "Ссылка на ID товара"
+          - name: quantity
+            data_type: Int32
+            description: "Количество единиц товара"
+
+      - name: stg_products
+        description: "Список товаров"
+        columns:
+          - name: product_id
+            data_type: Int64
+            description: "ID товара"
+          - name: product_name
+            data_type: String
+            description: "Наименование товара"
+          - name: unit_price
+            data_type: Float64
+            description: "Цена за единицу"
+
+      - name: stg_categories
+        description: "Категории товаров"
+        columns:
+          - name: category_id
+            data_type: Int64
+            description: "ID категории"
+          - name: category_name
+            data_type: String
+            description: "Название категории (напр. Напитки, Мясо)"
+
+models:
+  - name: final_report
+    description: "Сводный отчет по эффективности отделов. Объединяет данные о сотрудниках, заказах и категориях товаров"
+    columns:
+      - name: department
+        data_type: String
+        description: "Название департамента"
+      - name: employee_name
+        data_type: String
+        description: "ФИО ответственного сотрудника"
+      - name: total_sales
+        data_type: Float64
+        description: "Общая сумма продаж (выручка) по сотруднику"
+      - name: order_count
+        data_type: Int64
+        description: "Количество обработанных заказов"
+      - name: report_date
+        data_type: Date
+        description: "Дата формирования записи в отчете"
