@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: final_report
+    tests:
+      # В новых версиях dbt-utils лучше использовать такой синтаксис
+      - dbt_utils.not_empty
+    columns:
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['COMPLETED', 'REJECTED']
+      - name: order_segment
+        tests:
+          - accepted_values:
+              values: ['High', 'Low']
+      - name: net_revenue
+        tests:
+          - not_null

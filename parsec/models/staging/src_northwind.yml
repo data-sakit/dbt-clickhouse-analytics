@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: clickhouse_raw
+    database: staging
+    schema: staging
+    tables:
+      - name: stg_orders
+      - name: stg_customers
+      - name: stg_order_details
+      - name: stg_products
+      - name: stg_categories
+      - name: stg_employees
